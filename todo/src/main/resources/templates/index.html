@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple TODO App</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 50px auto; }
+        .completed { text-decoration: line-through; color: gray; }
+        ul { list-style: none; padding: 0; }
+        li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+        .actions { display: flex; gap: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>My TODO List</h2>
+
+    <!-- Form to add a new task -->
+    <form action="/add" method="post">
+        <input type="text" name="title" placeholder="Enter a new task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- List of tasks from PostgreSQL -->
+    <ul>
+        <li th:each="todo : ${todos}">
+            <span th:text="${todo.title}" th:classappend="${todo.completed} ? 'completed' : ''">Task Name</span>
+            
+            <div class="actions">
+                <!-- Complete / Undo button -->
+                <form th:action="@{/toggle/{id}(id=${todo.id})}" method="post">
+                    <button type="submit" th:text="${todo.completed} ? 'Undo' : 'Done'">Done</button>
+                </form>
+
+                <!-- Delete button -->
+                <form th:action="@{/delete/{id}(id=${todo.id})}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        </li>
+    </ul>
+
+</body>
+</html>
